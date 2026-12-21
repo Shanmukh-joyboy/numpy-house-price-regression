@@ -19,8 +19,17 @@ def impute_nan_with_mean(X):
         y[col] = y[col].fillna(mean)  # save the result
     return y.to_numpy()
 
-# Step 2 - compute_iqr_bounds (not yet solved)
-# TODO: implement
+# Step 2 - compute_iqr_bounds
+import numpy as np
+import pandas as pd
+def compute_iqr_bounds(X, k=1.5):
+    # TODO: Compute per-column lower/upper clip bounds using the IQR rule.
+    X = np.array(X, dtype = float)
+    q1,q3 = np.percentile(X,[25,75],axis = 0)
+    iqr = q3- q1
+    lower = q1 - k*iqr
+    upper = q3 + k*iqr
+    return (lower,upper)
 
 # Step 3 - clip_columns (not yet solved)
 # TODO: implement
