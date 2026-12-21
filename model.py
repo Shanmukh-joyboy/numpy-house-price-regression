@@ -91,8 +91,18 @@ def make_shuffled_indices(n_samples, seed):
     n = np.random.default_rng(seed)
     return n.permutation(n_samples)
 
-# Step 11 - partition_indices (not yet solved)
-# TODO: implement
+# Step 11 - partition_indices
+import numpy as np
+def partition_indices(indices, train_ratio, val_ratio):
+    # TODO: Split a shuffled index array into train, validation, and test index arrays.
+    i = np.ravel(indices)
+    l = len(indices)
+    lt = int(np.floor(l * train_ratio))
+    lv = int(np.floor(l * val_ratio))
+    train_idx = i[:lt]
+    val_idx = i[lt : lt+lv]
+    test_idx = i[lv+lt:]
+    return train_idx,val_idx,test_idx
 
 # Step 12 - subset_xy (not yet solved)
 # TODO: implement
