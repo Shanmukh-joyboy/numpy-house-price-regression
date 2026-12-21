@@ -265,7 +265,7 @@ def house_price_pipeline(X, y, ratio_num_idx, ratio_den_idx, cat_labels=None,
     splits = make_train_val_test(X_feat, y, train_ratio, val_ratio, seed)
     std_splits, _, _ = standardize_and_add_bias(splits)
 
-    theta = ols_fit(std_splits["X_train"], std_splits["y_train"])
+    theta = np.linalg.lstsq(std_splits["X_train"], std_splits["y_train"], rcond=None)[0]
 
     y_val_pred = ols_predict(std_splits["X_val"], theta)
     y_test_pred = ols_predict(std_splits["X_test"], theta)
