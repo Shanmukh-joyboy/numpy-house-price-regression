@@ -58,8 +58,15 @@ def one_hot_encode(labels):
     # TODO: Convert a 1-D array of categorical labels into a dense binary one-hot matrix.
     return pd.get_dummies(labels,dtype = float).to_numpy()
 
-# Step 7 - fit_standardizer (not yet solved)
-# TODO: implement
+# Step 7 - fit_standardizer
+import numpy as np
+
+def fit_standardizer(X):
+    X = np.asarray(X, dtype=float)
+    mean = X.mean(axis=0)
+    std = X.std(axis=0)
+    std[std == 0] = 1.0
+    return mean, std
 
 # Step 8 - apply_standardizer (not yet solved)
 # TODO: implement
