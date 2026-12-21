@@ -104,8 +104,13 @@ def partition_indices(indices, train_ratio, val_ratio):
     test_idx = i[lv+lt:]
     return train_idx,val_idx,test_idx
 
-# Step 12 - subset_xy (not yet solved)
-# TODO: implement
+# Step 12 - subset_xy
+def subset_xy(X, y, indices):
+    # TODO: Select the rows of X and y at the given indices.
+    X = np.array(X)
+    y = np.array(y)
+    idx = np.array(indices)
+    return X[idx],y[idx]
 
 # Step 13 - ols_fit (not yet solved)
 # TODO: implement
