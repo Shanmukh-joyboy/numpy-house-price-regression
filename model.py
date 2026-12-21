@@ -31,8 +31,13 @@ def compute_iqr_bounds(X, k=1.5):
     upper = q3 + k*iqr
     return (lower,upper)
 
-# Step 3 - clip_columns (not yet solved)
-# TODO: implement
+# Step 3 - clip_columns
+import numpy as np
+import pandas as pd
+def clip_columns(X, lower, upper):
+    # TODO: Clip every entry of a feature matrix to per-column lower/upper bounds.
+    y = np.array(X, dtype = float)
+    return np.clip(y,lower,upper)
 
 # Step 4 - make_ratio_feature (not yet solved)
 # TODO: implement
